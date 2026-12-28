@@ -8,6 +8,8 @@ from dotenv import load_dotenv
 # Load environment variables
 load_dotenv()
 
+AI_OFF = "The AI is not available right now. Everything else in this app still works."
+
 def init_ai_model():
     """Initialize AI model with error handling"""
     try:
@@ -15,8 +17,7 @@ def init_ai_model():
             temperature=0.7,
             model_name="gpt-3.5-turbo"
         )
-    except Exception as e:
-        st.error(f"Error initializing AI model: {str(e)}")
+    except Exception:
         return None
 
 def generate_content(prompt, system_prompt=""):
@@ -24,7 +25,7 @@ def generate_content(prompt, system_prompt=""):
     try:
         model = init_ai_model()
         if not model:
-            return "Error: Could not initialize AI model"
+            return AI_OFF
 
         template = ChatPromptTemplate.from_template(
             system_prompt + "\n\n" + prompt if system_prompt else prompt
@@ -32,8 +33,8 @@ def generate_content(prompt, system_prompt=""):
         chain = template | model | StrOutputParser()
         return chain.invoke({})
 
-    except Exception as e:
-        return f"Error: {str(e)}"
+    except Exception:
+        return AI_OFF
 
 def load_css():
     return """

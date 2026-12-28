@@ -1,5 +1,5 @@
 import streamlit as st
-from utils import load_css, show_error, show_success
+from utils import AI_OFF, load_css, show_error, show_success
 from crewai import Crew
 from agents import NewsAgents
 from tasks import NewsTasks
@@ -81,8 +81,8 @@ if st.button("Verify News", type="primary"):
                     mime="text/markdown"
                 )
             
-            except Exception as e:
-                show_error(f"Error during analysis: {str(e)}")
+            except Exception:
+                st.info(AI_OFF)
 
 # Display History
 if st.session_state.verification_history:

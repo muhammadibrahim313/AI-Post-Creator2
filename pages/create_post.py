@@ -1,5 +1,5 @@
 import streamlit as st
-from utils import load_css, show_error, show_success
+from utils import AI_OFF, load_css, show_error, show_success
 from crewai import Crew
 from textwrap import dedent
 from agents import NewsAgents
@@ -212,8 +212,8 @@ if submit_button:
                         use_container_width=True
                     )
             
-            except Exception as e:
-                show_error(f"Error creating post: {str(e)}")
+            except Exception:
+                st.info(AI_OFF)
 
 # Display History
 if st.session_state.post_history:
