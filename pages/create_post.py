@@ -1,9 +1,7 @@
 import streamlit as st
 from utils import AI_OFF, load_css, show_error, show_success
-from crewai import Crew
+import direct
 from textwrap import dedent
-from agents import NewsAgents
-from tasks import NewsTasks
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -22,6 +20,14 @@ class PostCreatorCrew:
         self.special_requests = special_requests
 
     def run(self):
+        if not direct.USE_CREW:
+            return direct.write_post(self.news_topic, self.target_audience, self.platform, self.tone, self.word_count,
+                                     self.language, self.include_emojis, self.special_requests)
+
+        from crewai import Crew
+        from agents import NewsAgents
+        from tasks import NewsTasks
+
         agents = NewsAgents()
         tasks = NewsTasks()
 

@@ -1,8 +1,6 @@
 import streamlit as st
 from utils import AI_OFF, load_css, show_error, show_success
-from crewai import Crew
-from agents import NewsAgents
-from tasks import NewsTasks
+import direct
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -12,6 +10,13 @@ class FakeNewsDetectorCrew:
         self.news_content = news_content
 
     def run(self):
+        if not direct.USE_CREW:
+            return direct.check_news(self.news_content)
+
+        from crewai import Crew
+        from agents import NewsAgents
+        from tasks import NewsTasks
+
         agents = NewsAgents()
         tasks = NewsTasks()
 

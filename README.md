@@ -48,6 +48,7 @@ streamlit run Home.py
 |---|---|
 | `SERPER_API_KEY` | Google search through Serper |
 | `BROWSERLESS_API_KEY` | Fetches page content for the agents to read |
+| `USE_CREW` | Optional. `1` uses the three CrewAI agents. Without it the app takes the same steps in two short questions, which fits a free API key |
 | `API_KEY` | Key for your LLM provider |
 | `API_ENDPOINT` | Base URL of an OpenAI-compatible API (OpenAI, Groq and others) |
 | `MODEL` | Model name, for example `llama-3.3-70b-versatile` on Groq |
@@ -58,6 +59,7 @@ streamlit run Home.py
 Home.py                   landing page
 pages/create_post.py      topic to post, three-agent crew
 pages/fake_news_detector.py
+direct.py                 the same steps in two short questions (the default)
 agents.py                 agent roles and the shared LLM
 tasks.py                  what each agent is asked to do
 tools/                    Serper search and Browserless scraping tools
